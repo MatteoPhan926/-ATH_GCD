@@ -1,0 +1,20 @@
+\section*{Tóm tắt}
+\addcontentsline{toc}{section}{Tóm tắt}
+Phân loại ảnh trong môi trường mở đòi hỏi mô hình vừa sử dụng tri thức từ các lớp đã có nhãn, vừa tổ chức những mẫu chưa được chú thích thành các nhóm có ý nghĩa. Báo cáo phân tích ba công trình theo ba vai trò bổ sung: GCD xác định thiết lập hỗn hợp lớp cũ và lớp mới; UNO xây dựng mục tiêu phân loại thống nhất cho Novel Class Discovery; GET khai thác nhánh biểu diễn văn bản của CLIP khi tên lớp mới không được cung cấp.
+
+Nội dung tập trung vào giả định, luồng dữ liệu, hàm mục tiêu, cơ chế tối ưu và điều kiện đánh giá. Các công thức được thống nhất ký hiệu để làm rõ thông tin nào được phép sử dụng trong huấn luyện. Báo cáo đồng thời phân biệt UNO gốc với các biến thể thích nghi cho GCD, tách bài toán ước lượng số lớp khỏi phân cụm có ràng buộc, và phân biệt tri thức tiền huấn luyện với thông tin văn bản được bổ sung ở giai đoạn downstream.
+
+Phần thực nghiệm bổ sung hai kiểm chứng có kiểm soát. Kiểm chứng thứ nhất khảo sát độ nhạy của quy tắc gán cụm trước mất cân bằng lớp; kiểm chứng thứ hai khảo sát đóng góp của trọng số bộ mã hóa văn bản sau khi giữ cố định kiến trúc, số tham số học được và số bước tối ưu. Mã nguồn, cấu hình, chỉ số mẫu, dự đoán theo từng lần chạy và hồ sơ đối chiếu được công bố cùng báo cáo. Các thí nghiệm được thực hiện ở quy mô phù hợp với tài nguyên CPU và được diễn giải trong đúng phạm vi của thiết kế rút gọn, không thay thế tái lập đầy đủ benchmark của GCD, UNO hoặc GET.
+
+\begin{takeaway}
+Chất lượng category discovery phụ thuộc đồng thời vào biểu diễn, quy tắc gán nhãn và protocol đánh giá. Một thay đổi về ACC chỉ có ý nghĩa cơ chế khi các yếu tố gây nhiễu được kiểm soát và phạm vi suy luận được công bố rõ.
+\end{takeaway}
+
+\subsection*{Cách đọc bằng chứng trong báo cáo}
+\begin{tabularx}{\textwidth}{@{}lY@{}}\toprule
+Loại bằng chứng & Cách sử dụng\\\midrule
+Kết quả từ công trình gốc & Có trích dẫn và protocol; dùng để giải thích phương pháp, không được xem là kết quả chạy lại của nhóm.\\
+Kết quả thực nghiệm của nhóm & Sinh từ mã và dữ liệu trong kho; có seed, cấu hình, dự đoán và bảng số liệu đi kèm.\\
+Phân tích lý thuyết & Nêu giả thiết, lập luận và phạm vi áp dụng của kết quả.\\
+Thí nghiệm đề xuất & Chưa thực hiện; chỉ dùng để xác định bước nghiên cứu tiếp theo.\\\bottomrule
+\end{tabularx}

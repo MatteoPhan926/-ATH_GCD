@@ -1,0 +1,27 @@
+\subsubsection{Kết quả RQ2 và độ biến động theo seed}
+Bảng sau tổng hợp đủ chín lượt chạy: ba điều kiện nhân với ba seed tối ưu. Không có lượt nào bị loại khỏi thống kê.
+\begin{table}[H]\centering\small
+\input{results/rq2_table}
+\caption{RQ2: ACC (\%), trung bình $\pm$ độ lệch chuẩn của ba seed tối ưu trên cùng một tập chia. Vì tập $U$ cân bằng, All và Macro trùng nhau.}
+\end{table}
+
+\begin{figure}[H]\centering
+\includegraphics[width=\textwidth]{figures/rq2_clip.pdf}
+\caption{RQ2: mỗi đường màu nối ba điều kiện trong cùng một seed; đường đen biểu diễn trung bình. Mọi điểm dùng mô hình ở vòng huấn luyện cuối, không chọn checkpoint theo nhãn của $U$.}
+\end{figure}
+
+Nhánh văn bản tiền huấn luyện đạt All 66.33\%, thấp hơn đối chứng văn bản ngẫu nhiên 75.33\% và nhánh chỉ ảnh 75.00\%. Hiệu số ghép cặp giữa pretrained và random là $-9.00$ điểm All, nhưng khoảng paired-$t$ 95\% rất rộng: $[-60.65,42.65]$ điểm. Với ba seed trên một tập chia nhỏ, kết quả này không đủ để khẳng định một chiều tác động tổng quát.
+
+Trên các lớp cũ, nhánh pretrained đạt 94.33\%, cao hơn random 90.33\%; trên các lớp mới, thứ tự đảo lại: 38.33\% so với 60.33\%. Thiết lập hiện tại vì vậy cho thấy một đánh đổi giữa giữ nhận diện lớp cũ và khám phá lớp mới, nhưng chưa xác định được nguyên nhân. Độ biến động cũng đáng kể: nhánh chỉ ảnh đạt New lần lượt 93\%, 1\% và 94\% ở ba seed. Một giá trị trung bình đơn lẻ sẽ che khuất dạng bất ổn này.
+
+\subsubsection{Kiểm soát năng lực mô hình và ngân sách tối ưu}
+Hai đối chứng có nhánh văn bản đều chứa 38.132.224 tham số văn bản được giữ cố định. Khối FC của TES có 1.838.592 tham số học được. Ở giai đoạn 2, hai đối chứng này cùng có 604.352 tham số học được; nhánh chỉ ảnh có 341.696. Giai đoạn 1 dùng 50 bước cập nhật và giai đoạn 2 dùng 100 bước. Các kiểm tra tự động xác nhận số tham số giữa hai đối chứng văn bản là bằng nhau.
+
+Thời gian thực thi được lưu trong CSV. Cùng số bước và cùng kiến trúc giúp hai đối chứng có chi phí tính toán gần nhau, nhưng wall time vẫn chịu nhiễu hệ thống nên không được xem là đại lượng bằng nhau tuyệt đối. Loss ở giai đoạn 1 giảm trong mọi lượt chạy; quan sát này chỉ xác nhận optimizer đang tối ưu objective, không chứng minh biểu diễn pseudo-text tốt cho discovery hoặc mô hình đã hội tụ đầy đủ.
+
+\subsubsection{Kết luận về H2}
+\textbf{Trong thiết lập đã chạy, chưa có bằng chứng ủng hộ lợi thế của nhánh văn bản tiền huấn luyện so với đối chứng khởi tạo ngẫu nhiên.} Kết quả âm được giữ nguyên thay vì điều chỉnh hyperparameter sau khi xem kết quả. Quan sát này không bác bỏ hiệu quả GET đã công bố, vì backbone, dữ liệu, lịch huấn luyện và phần tham số được fine-tune khác đáng kể so với công trình gốc.
+
+Có ít nhất ba khả năng chưa được phân biệt: (i) prior văn bản chưa phù hợp với mô hình học và ngân sách hiện tại; (ii) một trong hai giai đoạn chưa được tối ưu đủ; hoặc (iii) đặc trưng ảnh đóng băng cùng các véc-tơ tham chiếu lớp cũ khiến lợi ích tập trung vào Old. Đây là các giả thuyết cần kiểm chứng bằng can thiệp riêng, không phải kết luận trực tiếp từ bảng số.
+
+Vì vậy H2 được giữ ở trạng thái \emph{chưa được xác nhận}. Giá trị của thí nghiệm nằm ở đối chứng cùng kiến trúc, hồ sơ dự đoán theo từng seed và khả năng phát hiện biến động lớn trước khi đầu tư vào huấn luyện đầy đủ.

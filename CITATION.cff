@@ -1,0 +1,16 @@
+cff-version: 1.2.0
+message: "If you use this project, please cite the repository and the original GCD, UNO, GET, and CLIP papers listed in references.tex."
+title: "GCD, UNO, GET: Category Discovery under Prior and Text-Pathway Controls"
+type: software
+authors:
+  - family-names: "Diệp"
+    given-names: "Thời Hậu"
+  - family-names: "Phan"
+    given-names: "Kỳ Nhân"
+    alias: "MatteoPhan926"
+  - family-names: "Lê Võ"
+    given-names: "Tuấn Anh"
+repository-code: "https://github.com/MatteoPhan926/-ATH_GCD"
+url: "https://matteophan926.github.io/-ATH_GCD/"
+version: "1.0.0"
+date-released: "2026-12-01"

@@ -1,0 +1,51 @@
+\section{Tái lập, dữ liệu kiểm chứng và artifact công khai}
+\label{sec:repro}
+\subsection{Điểm truy cập công khai}
+Bản nộp được gắn với một kho mã nguồn và một trang kết quả tĩnh. Các liên kết dưới đây dùng đường dẫn cố định của repository mới:
+\begin{itemize}
+\item \textbf{Kho mã nguồn và dữ liệu:} \href{https://github.com/MatteoPhan926/-ATH_GCD}{https://github.com/MatteoPhan926/-ATH\_GCD}
+\item \textbf{Trang kết quả tương tác:} \href{https://matteophan926.github.io/-ATH_GCD/}{https://matteophan926.github.io/-ATH\_GCD/}
+\item \textbf{Bản PDF công khai:} \href{https://matteophan926.github.io/-ATH_GCD/bao-cao.pdf}{bao-cao.pdf}
+\item \textbf{Hồ sơ kiểm chứng:} \href{https://github.com/MatteoPhan926/-ATH_GCD/blob/main/VALIDATION.md}{VALIDATION.md}
+\end{itemize}
+
+\subsection{Biên dịch báo cáo}
+Upload nguồn LaTeX vào Overleaf, chọn \texttt{main.tex} và compiler \textbf{XeLaTeX}. Gói nộp chứa toàn bộ font, bảng kết quả và hình cần thiết; không cần chạy Python để biên dịch báo cáo. Bản PDF trong \texttt{docs/bao-cao.pdf} được sinh từ chính source này.
+
+\subsection{Chạy lại và kiểm tra kết quả}
+Dùng Python 3.12 và các phiên bản trong \texttt{requirements.txt}. Từ thư mục gốc:
+\begin{verbatim}
+python experiments/rq1.py
+python experiments/prepare_clip.py --text-only
+python experiments/rq2.py
+python experiments/phan_tich_bo_sung.py
+python experiments/stabilite_visuelle.py
+python experiments/summarize.py
+python experiments/check_results.py
+python experiments/kiem_tra_doi_chieu.py
+python experiments/tao_trang.py
+\end{verbatim}
+Tùy chọn \texttt{--text-only} dùng feature cache đã đóng gói và chỉ phục hồi nhánh văn bản từ trọng số OpenCLIP đã pin. Bỏ tùy chọn này nếu cần trích xuất lại đặc trưng CIFAR-10 từ ảnh nguồn.
+
+\subsection{Artifact thực nghiệm chính}
+\begin{longtable}{@{}p{.29\textwidth}p{.48\textwidth}p{.17\textwidth}@{}}
+\toprule
+\textbf{Artifact} & \textbf{Nội dung} & \textbf{Kiểm chứng trực tuyến}\\\midrule\endhead
+\path{results/rq1_runs.csv} & 160 lượt RQ1: seed, mức mất cân bằng, phương pháp và bốn metric. & \href{https://github.com/MatteoPhan926/-ATH_GCD/blob/main/results/rq1_runs.csv}{mở tệp}\\
+\path{results/rq1_splits.json} & Chỉ số labeled/unlabeled, class order và histogram của 40 tập chia. & \href{https://github.com/MatteoPhan926/-ATH_GCD/blob/main/results/rq1_splits.json}{mở tệp}\\
+\path{results/rq1_predictions.json} & Ground truth đánh giá và dự đoán cluster của toàn bộ RQ1. & \href{https://github.com/MatteoPhan926/-ATH_GCD/blob/main/results/rq1_predictions.json}{mở tệp}\\
+\path{results/rq1_prior_uoc_luong.csv} & Đối chứng gán thẳng, biên đều, biên ước lượng và biên oracle trên scores cố định. & \href{https://github.com/MatteoPhan926/-ATH_GCD/blob/main/results/rq1_prior_uoc_luong.csv}{mở tệp}\\
+\path{results/rq2_runs.csv} & Chín lượt RQ2 gốc, gồm metric, thời gian và số tham số. & \href{https://github.com/MatteoPhan926/-ATH_GCD/blob/main/results/rq2_runs.csv}{mở tệp}\\
+\path{results/rq2_cau_truc_cum.csv} & Số cụm có ảnh, tỷ lệ ảnh mới đi vào cụm ghép lớp cũ và ARI trên lớp mới. & \href{https://github.com/MatteoPhan926/-ATH_GCD/blob/main/results/rq2_cau_truc_cum.csv}{mở tệp}\\
+\path{results/rq2_stabilite_visuelle.csv} & 12 seed bổ sung của nhánh chỉ ảnh; dùng như phân tích thăm dò về độ ổn định. & \href{https://github.com/MatteoPhan926/-ATH_GCD/blob/main/results/rq2_stabilite_visuelle.csv}{mở tệp}\\
+\path{results/kiem_chung/rq2_runs.csv} & Kết quả chạy lại độc lập trên CPU; giữ riêng với kết quả gốc. & \href{https://github.com/MatteoPhan926/-ATH_GCD/blob/main/results/kiem_chung/rq2_runs.csv}{mở tệp}\\
+\path{results/kiem_chung/rq2_trich_xuat.json} & Revision và SHA-256 của trọng số, sai khác khi trích lại feature và text state. & \href{https://github.com/MatteoPhan926/-ATH_GCD/blob/main/results/kiem_chung/rq2_trich_xuat.json}{mở tệp}\\
+\path{docs/assets/so-lieu.js} & Dữ liệu được sinh tự động cho biểu đồ Digits và ma trận nhầm lẫn trên trang dự án. & \href{https://github.com/MatteoPhan926/-ATH_GCD/blob/main/docs/assets/so-lieu.js}{mở tệp}\\
+\path{SHA256SUMS.txt} & Mã băm của các tệp phát hành để phát hiện thay đổi ngoài ý muốn. & \href{https://github.com/MatteoPhan926/-ATH_GCD/blob/main/SHA256SUMS.txt}{mở tệp}\\
+\bottomrule
+\end{longtable}
+
+\subsection{Phạm vi kiểm chứng}
+Bộ kiểm tra tự động xác nhận labeled và unlabeled không giao nhau; số ảnh và tỷ lệ old/new đúng protocol; metric bất biến với hoán vị cluster ID; phép ghép Hungarian dùng một ánh xạ toàn cục trước khi tách Old/New; marginal mềm của Sinkhorn đúng; quota cứng và prediction arrays khớp CSV; hai đối chứng văn bản có cùng số tham số tương ứng.
+
+RQ2 là đánh giá \emph{transductive}: 200 ảnh chưa gán nhãn tham gia quá trình học và cũng là tập được chấm. Nhánh văn bản ngẫu nhiên vẫn dùng các véc-tơ tham chiếu CLIP của năm lớp cũ, nên phép so sánh pretrained--random đo phần đóng góp bổ sung của trọng số transformer tiền huấn luyện trên một nguồn supervision ngữ nghĩa chung; nó không phải so sánh ``có ngữ nghĩa'' với ``không có ngữ nghĩa''. Mười hai seed bổ sung của nhánh chỉ ảnh được thực hiện sau ba seed ban đầu và chỉ được dùng như phân tích thăm dò.

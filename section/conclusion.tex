@@ -1,0 +1,25 @@
+\section{Tổng hợp và kết luận}
+\begin{table}[htbp]\centering\small
+\begin{tabularx}{\textwidth}{@{}lYYY@{}}\toprule
+Tiêu chí & GCD gốc & UNO gốc & GET\\\midrule
+Thiết lập & Unlabeled trộn old/new & Unlabeled chỉ novel & Unlabeled trộn old/new\\
+Trọng tâm & Contrastive feature và constrained clustering & Target thống nhất, shared softmax & Pseudo-text và học phối hợp hai nhánh\\
+Nguồn supervision & Nhãn lớp cũ & Nhãn cũ + pseudo-label novel & Nhãn cũ, tên lớp cũ, CLIP prior\\
+Assignment & Semi-supervised $k$-means & Soft balanced Sinkhorn để tự gán nhãn & Prototype classifier và self-distillation\\
+Số category & Biết $K$ hoặc ước lượng riêng & Biết $K_n$ & Biết/ước lượng $K$ từ bên ngoài\\
+Giới hạn nổi bật & Geometry, khởi tạo, ước lượng $K$ & Prior cân bằng và phân tách old/new ở train & Attribution prior/capacity, chi phí train\\\bottomrule
+\end{tabularx}
+\caption{So sánh ba phương pháp theo giả định và cơ chế; các con số ACC thuộc protocol khác nhau không được dùng để xếp hạng trực tiếp.}
+\end{table}
+
+Ba vai trò tạo thành một mạch phân tích thống nhất. GCD đặt bài toán nhận diện lớp cũ và khám phá lớp mới trong cùng tập ảnh. UNO cho thấy pseudo-label có thể tham gia cùng một mục tiêu phân loại với ground truth, nhưng chất lượng target phụ thuộc trực tiếp vào cơ chế assignment. GET bổ sung nhánh văn bản tiền huấn luyện và truyền quan hệ giữa hai modality về mô hình thị giác.
+
+Phần thực nghiệm đi xa hơn việc mô tả lại phương pháp. RQ1 cho thấy dấu của lợi ích từ ràng buộc cân bằng phụ thuộc vào mức khớp giữa prior áp đặt và phân phối thật: trên dữ liệu cân bằng, quota đều cải thiện kết quả; khi mất cân bằng mạnh, cùng ràng buộc trở thành giới hạn dung lượng và làm giảm ACC. RQ1-B giữ nguyên scores rồi thay marginal, qua đó cô lập rõ hơn ảnh hưởng của prior mismatch.
+
+RQ2 chưa xác nhận lợi thế của trọng số văn bản tiền huấn luyện trong cấu hình rút gọn. Trung bình All của nhánh pretrained thấp hơn đối chứng ngẫu nhiên, nhưng khoảng ghép cặp với ba seed quá rộng để kết luận một chiều tác động. Kết quả chạy lại cũng cho thấy hai lượt pretrained nhạy với môi trường tính toán hơn các nhánh còn lại. Vì vậy báo cáo giữ kết quả âm, công bố dự đoán gốc và dự đoán chạy lại, và không dùng thí nghiệm này để phủ nhận GET.
+
+Các kết luận trên có phạm vi rõ ràng. RQ1 dùng Digits và điểm số tổng hợp; RQ2 dùng một tập chia CIFAR-10 nhỏ, đánh giá transductive, backbone ảnh đóng băng và các véc-tơ tham chiếu từ lớp cũ. Bước nghiên cứu tiếp theo là lặp lại trên benchmark fine-grained, nhiều data seed và tập đánh giá độc lập, đồng thời cấp ngân sách lựa chọn hyperparameter tương đương cho các đối chứng.
+
+\begin{takeaway}
+Một kết quả category discovery chỉ thuyết phục khi báo cáo đồng thời bốn yếu tố: thông tin mô hình được phép biết, tín hiệu dùng để học, quy tắc ánh xạ khi chấm và phạm vi mà bằng chứng thực nghiệm thực sự hỗ trợ.
+\end{takeaway}

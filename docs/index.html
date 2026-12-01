@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#102f2b">
+<title>GCD · UNO · GET — Khám phá lớp mới</title>
+<meta name="description" content="Báo cáo và hai kiểm chứng thực nghiệm về class-prior mismatch và nhánh văn bản CLIP trong Generalized Category Discovery.">
+<link rel="stylesheet" href="style.css">
+<script defer src="assets/so-lieu.js"></script>
+<script defer src="trang.js"></script>
+</head>
+<body>
+<a class="skip" href="#noi-dung">Đến nội dung</a>
+<header><div class="wrap nav">
+<a class="brand" href="#dau"><span class="mark" aria-hidden="true">▦</span> GCD <span>/</span> UNO <span>/</span> GET</a>
+<nav aria-label="Mục lục"><a href="#digits">RQ1</a><a href="#cifar">RQ2</a><a href="#pham-vi">Phạm vi</a><a href="#tai-lieu">Tài liệu</a></nav>
+</div></header>
+<main id="noi-dung">
+<div class="hero" id="dau"><div class="wrap hero-grid"><div>
+<p class="kicker">Đồ án tổng hợp · Computer Vision</p>
+<h1>Khám phá lớp mới<br><em>từ dữ liệu thiếu nhãn</em></h1>
+<p class="lead">Phân tích GCD, UNO và GET; kèm hai kiểm chứng có kiểm soát về prior cân bằng và đóng góp của trọng số bộ mã hóa văn bản CLIP.</p>
+<div class="buttons"><a class="btn primary" href="bao-cao.pdf">Báo cáo PDF</a><a class="btn ghost" href="https://github.com/MatteoPhan926/-ATH_GCD">Repository</a></div>
+</div><figure class="specimen"><div class="spec-head"><span>DIGITS · RQ1</span><span>8 × 8 px</span></div><img src="assets/chu-so.png" width="360" height="138" alt="Mười chữ số viết tay của một tập chia RQ1"><figcaption><span><i class="swatch mint"></i> Năm lớp cũ</span><span><i class="swatch peach"></i> Năm lớp mới</span></figcaption></figure>
+</div></div>
+<div class="wrap body">
+<section id="digits"><div class="sectionhead"><p class="kicker">RQ1 · Digits</p><h2>Ràng buộc cân bằng có thể đổi từ lợi thế thành bất lợi</h2><p>Giữ tổng 400 ảnh chưa gán nhãn và tỷ lệ old/new cố định; thay đổi phân phối giữa các lớp rồi so gán tự do với hạn ngạch đúng 40 ảnh cho mỗi cụm.</p></div>
+<div class="figurebox"><div class="figure-title"><div><h3>Phân bố ảnh theo tần suất lớp</h3><p>Một nhóm năm lớp; nhóm còn lại có cùng histogram.</p></div><label for="rho">Tỷ số mục tiêu ρ<select id="rho"><option>1</option><option>5</option><option>10</option><option selected>20</option></select></label></div>
+<div id="bars" class="bars" aria-label="Số ảnh theo thứ hạng của lớp"></div><div class="metrics" id="digit-metrics" aria-live="polite"></div></div>
+<p class="insight" id="rq1-note"></p>
+<details><summary>Kiểm chứng giữ nguyên scores, chỉ thay marginal</summary><p>Ở ρ=20, gán trực tiếp theo điểm lớn nhất đạt 93,450%; biên đều sau Sinkhorn đạt 60,625%; biên ước lượng từ chính scores đạt 93,675%; biên oracle đạt 95,125%. Phép thử này dùng scores tổng hợp để cô lập prior mismatch khỏi việc học biểu diễn.</p></details>
+</section>
+<section id="cifar"><div class="sectionhead"><p class="kicker">RQ2 · CIFAR-10</p><h2>So sánh nhánh văn bản trên cùng một tập chia</h2><p>Ba điều kiện dùng cùng 50 ảnh có nhãn và 200 ảnh chưa gán nhãn. Hai đối chứng văn bản có cùng kiến trúc, số tham số học được, số bước tối ưu và các véc-tơ tham chiếu từ năm lớp cũ.</p></div>
+<div class="figurebox"><div class="figure-title"><div><h3>Ma trận nhầm lẫn sau ghép toàn cục</h3><p>Hàng là lớp thật, cột là lớp được gán; mỗi hàng có 20 ảnh.</p></div><div class="controls">
+<label for="version">Nguồn kết quả<select id="version"><option value="goc">Lần chạy gốc</option><option value="lap">Lần kiểm chứng</option></select></label>
+<label for="method">Đối chứng<select id="method"><option value="visual_only">Chỉ ảnh</option><option value="random_text">Văn bản ngẫu nhiên</option><option value="pretrained_text">Văn bản tiền huấn luyện</option></select></label>
+<label for="seed">Seed<select id="seed"><option>0</option><option selected>1</option><option>2</option></select></label>
+</div></div>
+<div class="matrix-layout"><div class="scroll"><table id="heat" aria-label="Số ảnh theo lớp thật và lớp được gán"></table></div><div id="cifar-metrics" class="matrix-readout" aria-live="polite"></div></div>
+<p class="legend">Lớp cũ 0–4: máy bay, ô tô, chim, mèo, hươu. Lớp mới 5–9: chó, ếch, ngựa, tàu thủy, xe tải.</p></div>
+<p class="insight">Trong ba seed gốc, pretrained trừ random đạt −9,0 điểm All; khoảng paired-t 95% là [−60,65; 42,65]. Kết quả chưa đủ để xác nhận một chiều tác động.</p>
+<p><strong>Chạy lại độc lập.</strong> Bảy trong chín lượt giữ nguyên từng dự đoán. Hai sai khác đều nằm ở nhánh pretrained; hiệu số trung bình pretrained–random đổi từ −9,0 thành −5,5 điểm.</p>
+<details><summary>Phân tích độ ổn định của nhánh chỉ ảnh</summary><p>Mười hai seed bổ sung (3–14) đạt New trung bình 87,08%, từ 71% đến 93%. Đây là phân tích thăm dò thực hiện sau ba seed ban đầu và không được cộng vào phép so sánh paired giữa hai nhánh văn bản.</p></details>
+</section>
+<section id="pham-vi"><div class="sectionhead"><p class="kicker">Phạm vi suy luận</p><h2>Những gì kết quả này không chứng minh</h2></div>
+<div class="resources caveats"><div><small>TRANSDUCTIVE</small><strong>Không phải test độc lập</strong><p>200 ảnh chưa gán nhãn của RQ2 tham gia quá trình học và được chấm trên chính tập đó.</p></div><div><small>SHARED SEMANTIC ANCHORS</small><strong>Random không đồng nghĩa “không ngữ nghĩa”</strong><p>Cả random-text và pretrained-text dùng cùng các véc-tơ CLIP của năm lớp cũ. Đối chứng tập trung vào phần đóng góp của trọng số transformer.</p></div><div><small>SMALL STUDY</small><strong>Không phải full GET reproduction</strong><p>ViT-B/32, feature ảnh đóng băng, một data split và ba seed chính. CUB/Cars full training vẫn là nghiên cứu tiếp theo.</p></div></div>
+</section>
+<section id="tai-lieu"><div class="sectionhead"><p class="kicker">Artifacts</p><h2>Đọc, kiểm tra và chạy lại</h2><p>Mọi số liệu trên trang được sinh từ tệp trong <code>results/</code>; trang không chứa một bộ số liệu nhập tay riêng.</p></div>
+<div class="resources"><a href="bao-cao.pdf"><small>PDF</small><strong>Báo cáo cuối</strong></a><a href="https://github.com/MatteoPhan926/-ATH_GCD/blob/main/VALIDATION.md"><small>VALIDATION</small><strong>Hồ sơ đối chiếu</strong></a><a href="https://github.com/MatteoPhan926/-ATH_GCD/tree/main/results"><small>RESULTS</small><strong>Dữ liệu từng lượt chạy</strong></a></div>
+</section></div></main>
+<footer><div class="wrap"><span>Diệp Thời Hậu · Phan Kỳ Nhân · Lê Võ Tuấn Anh</span><span>HCMUT · Dương Đức Tín · 2026</span></div></footer>
+<noscript><p>JavaScript chỉ dùng cho biểu đồ tương tác; báo cáo PDF chứa các bảng kết quả chính.</p></noscript>
+</body></html>
